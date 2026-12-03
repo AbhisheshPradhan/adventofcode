@@ -19,18 +19,37 @@ function multiplyThreeMostCommonIds(containerIds) {
 	return threeMostCommonIds.reduce((acc, idObj) => acc * idObj[0], 1);
 }
 
+function multiplyThreeLeastCommonIds(containerIds) {
+	let map = new Map();
+
+	for (let i = 0; i < containerIds.length; i++) {
+		if (map.has(containerIds[i])) {
+			map.set(containerIds[i], map.get(containerIds[i]) + 1);
+		} else {
+			map.set(containerIds[i], 0);
+		}
+	}
+
+	let threeLeastCommonIds = [...map.entries()]
+		.sort((a, b) => a[1] - b[1])
+		.slice(0, 3);
+	console.log(threeLeastCommonIds);
+
+	return threeLeastCommonIds.reduce((acc, idObj) => acc * idObj[0], 1);
+}
+
 // Example:
 // input: [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]
 // most common IDs: [76, 57, 43]
 // output: 76 * 57 * 43 = 186276
 
-// let res1 = multiplyThreeMostCommonIds([
-// 	57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43,
-// 	43, 76,
-// ]);
-// console.log("Example Question: ", res);
+let res1 = multiplyThreeLeastCommonIds([
+	57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43,
+	43, 76,
+]);
+console.log("Example Question: ", res1);
 
-let res2 = multiplyThreeMostCommonIds([
+let res2 = multiplyThreeLeastCommonIds([
 	404, 369, 631, 928, 766, 160, 488, 792, 537, 425, 610, 315, 169, 907, 959,
 	125, 429, 713, 737, 842, 595, 863, 862, 336, 142, 735, 947, 855, 711, 730,
 	833, 182, 432, 452, 295, 555, 199, 247, 301, 593, 116, 240, 843, 900, 473,
