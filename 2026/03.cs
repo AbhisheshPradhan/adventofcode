@@ -40,6 +40,7 @@ static int countSquares(int x, int y, List<char[]> map)
 	// distance from x & y
 	for (int i = x + 1; i < map.Count; i++)
 	{
+		// same row
 		if (map[i][y] == '#')
 		{
 			int distance = i - x;
@@ -49,6 +50,36 @@ static int countSquares(int x, int y, List<char[]> map)
 			 		map[x + distance][y + distance] == '#')
 			{
 				squares += 1;
+			}
+		}
+
+		// part 2 - add rotation
+		for (int j = y + 1; j < map[i].Length; j++)
+		{
+			if (map[i][j] == '#')
+			{
+				// so we go the top right
+				// now lets find the bottom left and right pairs
+				int xDiff = i - x;
+				int yDiff = j - y;
+				int x3 = x + yDiff;
+				int y3 = y - xDiff;
+				int x4 = i + yDiff;
+				int y4 = j - xDiff;
+				if (x3 >= 0 && x3 < map.Count &&
+						y3 >= 0 && y3 < map[x].Length &&
+						x4 >= 0 && x4 < map.Count &&
+						y4 >= 0 && y4 < map[x].Length
+				)
+				{
+					if (
+						map[x3][y3] == '#' &&
+						map[x4][y4] == '#'
+					)
+					{
+						squares += 1;
+					}
+				}
 			}
 		}
 	}
