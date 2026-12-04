@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 // Day 2: Fulminating Farmland
 
 function getTotalDistance(program, part) {
@@ -53,23 +55,11 @@ function rearrangeProgram(program) {
 	return [...map.entries()].map((val) => Array(val[1]).fill(val[0])).flat();
 }
 
-// console.log(getTotalDistance("vrvbvg", "part1"));
-console.log(getTotalDistance("vrvbvg", "part2"));
+async function main() {
+	const program = await readFile("./02-input.txt", "utf8");
 
-console.log(getTotalDistance("groovyyoyo", "part2"));
+	let res = getTotalDistance(program, "part2");
+	console.log(res);
+}
 
-console.log(getTotalDistance("roygbvroygbvroygbv", "part2"));
-
-// console.log(getTotalDistance("obbvb"));
-// console.log(getTotalDistance("roygbv"));
-// console.log(getTotalDistance("vbgyor"));
-// console.log(getTotalDistance("vvvvvv"));
-console.log(
-	getTotalDistance(
-		"vrroyvrorbryvryvrrbrvrvyvvvbrrorrrrrrybbvbbbrvrvbryoryvobbbyorbvbrborrvvyvyobroyvbyyovyyvybryvorrbvbryyyrryrvvbyyvvyyyrrrvrbboryyrrovryvoyroovvvvbovrrvbbrrvyvbvvyrobrvvvrybbryvrrvrvrrvrbbyrrvvvrorybyrryrrbrrbvvyybrybbryyvvvyrrboryyyrvorovybbbyvyrbyvbbrbbbbobryyrvrvvobvvvoryybvybrbrvbyryovvvbvvoobbrbyrryrbrrrvybvrrrorbryrbvbvbbbyvyvyrbbbbryboboobrrbovyvvborvrvyyvryrvrrrbvryybvbvyrboyyvrovyobyobroryboboyvyroybrybbbryybrrrvvyyooyorrrbvvrroyryrvbbbrbbbyybrbybybybborvbrbbybrrrbboyyybbrvryyvovoyroobyrbbobrovovrvyrybobryvvbrbvyrbbbrvryvovrrvrybbvbvvvrrbbrvbrvvrbybryyyoovryobybvybbbrybvvorrrrbyyyvbvorrbrrrryrvobyrrbbybbrvbvvyyoovybyyyryyovrrrrbvbyorbbbbvrryvyoboybbbvvorbbbbvoybbrroryorrvvryyyybyoyyybyoyorvvyorrrrbryvybyrbvvrrrbrrrrryvybvbbvrbybborroyborbvrboyryyrovbbbbvbrvoyvvrybrrrrbvrvvbvyyvbvbvyyrbvvrvrrbrybvrrybbbovvobrrrvvryvbrbrorryrrobrybbrrvrryrybyyorbvovbooryvrbybrroyvovobvbyvbryryvvrvrrrrborbbborbyrbryorbrorbrybrbbrvyryyvroyvbvyrvbroyrrvrvyyyrovoobbrrorvbyrrryryboyyoovrbobbobvr",
-		"part2",
-	),
-);
-
-// console.log(getTotalDistance("vr")); // first submission was wrong cuz I did not handle case where we'd go form v -> r
-// previous implementation had the patterns repeating in the string to cover this but I had removed it so have to reset pIndex when we increase it everytime
+main();
