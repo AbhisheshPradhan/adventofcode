@@ -5,46 +5,48 @@ static int CountInstructions()
 {
     string[] lines = File.ReadAllLines("04-input.txt");
     int count = 0;
+    string line = string.Join("", lines);
 
-    foreach (string line in lines)
+    // Un-comment for Part 1
+    // foreach (string line in lines)
+    // {
+    if (string.IsNullOrWhiteSpace(line))
     {
-        if (string.IsNullOrWhiteSpace(line))
-        {
-            continue;
-        }
+        // continue;
+    }
 
-        bool found = false;
-        int initialLength = 1;
-        while (!found && initialLength < line.Length)
+    bool found = false;
+    int initialLength = 1;
+    while (!found && initialLength < line.Length)
+    {
+        char[][] charGrp = [.. line.Chunk(initialLength)];
+        var set = new List<HashSet<char>>(initialLength);
+        for (int i = 0; i < initialLength; i++)
         {
-            char[][] charGrp = [.. line.Chunk(initialLength)];
-            var set = new List<HashSet<char>>(initialLength);
-            for (int i = 0; i < initialLength; i++)
+            set.Add(new HashSet<char>());
+        }
+        for (int i = 0; i < charGrp.Length; i++)
+        {
+            for (int j = 0; j < charGrp[i].Length; j++)
             {
-                set.Add(new HashSet<char>());
-            }
-            for (int i = 0; i < charGrp.Length; i++)
-            {
-                for (int j = 0; j < charGrp[i].Length; j++)
+                if (charGrp[i][j] != '?')
                 {
-                    if (charGrp[i][j] != '?')
-                    {
-                        set[j].Add(charGrp[i][j]);
-                    }
+                    set[j].Add(charGrp[i][j]);
                 }
             }
-            if (set.All(s => s.Count <= 1))
-            {
-                found = true;
-            }
-            else
-            {
-                initialLength++;
-            }
         }
-        count += initialLength;
-        System.Console.WriteLine($"barcode: {line}, count: {count}");
+        if (set.All(s => s.Count <= 1))
+        {
+            found = true;
+        }
+        else
+        {
+            initialLength++;
+        }
     }
+    count += initialLength;
+    System.Console.WriteLine($"barcode: {line}, count: {count}");
+    // }
 
     return count;
 }
